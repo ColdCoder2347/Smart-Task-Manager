@@ -1,0 +1,227 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: linear-gradient(135deg, #5e4ae3, #7c6ee6);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    color: #2d2d2d;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* -------- HEADER -------- */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+header .subtitle {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* -------- GLASS CARD -------- */
+.card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+/* -------- GRID -------- */
+.grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    margin-bottom: 1.5rem;
+}
+
+/* -------- INPUTS -------- */
+label {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.85rem;
+    font: inherit;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    color: #1a202c;
+    transition: 0.25s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+/* Flex */
+.flex {
+    display: flex;
+    gap: 1rem;
+}
+.flex > div {
+    flex: 1;
+}
+
+/* -------- BUTTONS -------- */
+.btn {
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: 0.25s;
+    width: 100%;
+}
+
+.btn-primary {
+    background: #4c6ef5;
+    color: white;
+}
+.btn-primary:hover {
+    background: #3a56cf;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.6);
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.btn-success {
+    background: #38b000;
+    color: white;
+}
+.btn-success:hover {
+    background: #2d8c00;
+}
+
+.btn-row {
+    display: flex;
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+/* -------- TASK ITEMS -------- */
+.task-item {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 1rem;
+    border-radius: 12px;
+    border-left: 5px solid #4c6ef5;
+    margin-bottom: 0.7rem;
+    transition: 0.25s;
+}
+.task-item:hover {
+    transform: scale(1.02);
+}
+
+.task-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.task-meta {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+/* -------- RESULT CARDS -------- */
+.result-card {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 1.2rem;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    border-left: 6px solid;
+    animation: fadeIn 0.4s ease;
+}
+
+.result-card.high { border-color: #d00000; }
+.result-card.med  { border-color: #f48c06; }
+.result-card.low  { border-color: #6a994e; }
+
+.explain {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* -------- MISC -------- */
+.error {
+    background: rgba(255, 0, 0, 0.3);
+    padding: 0.8rem;
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.empty-state {
+    text-align: center;
+    opacity: 0.8;
+    padding: 0.7rem;
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .flex {
+        flex-direction: column;
+    }
+}
